@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JamNow - Aluguel de Instrumentos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    
+    <main class="container">
+        <!-- CABEÇALHO -->
+        <header class="header">
+            <h1 class="logo">JamNow</h1>
+        </header>
+
+        <!-- STATE 1: IDLE -->
+        <section id="state-idle" class="state-view active">
+            <div class="hero-text">
+                <h2>🎸 Precisa de um instrumento agora?</h2>
+                <p>Alugue perto de você com garantia e seguro incluso</p>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="glass-btn primary-btn" onclick="fetchInstrument()">
+                    <span class="icon">🎤</span>
+                    <span>Tenho uma apresentação</span>
+                </button>
+                <button class="glass-btn primary-btn" onclick="fetchInstrument()">
+                    <span class="icon">✈️</span>
+                    <span>Estou viajando</span>
+                </button>
+                <button class="glass-btn primary-btn" onclick="fetchInstrument()">
+                    <span class="icon">🎶</span>
+                    <span>Quero testar antes de comprar</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- STATE 2: LOADING -->
+        <section id="state-loading" class="state-view hidden">
+            <div class="loader-container">
+                <div class="spinner"></div>
+                <p>Buscando o melhor instrumento para você...</p>
+            </div>
+        </section>
+
+        <!-- STATE 3: RESULT -->
+        <section id="state-result" class="state-view hidden">
+            <div class="glass-card result-card">
+                <div class="ai-badge">✨ Preço sugerido por IA</div>
+                
+                <div class="instrument-image">
+                    <img id="inst-image" src="" alt="Instrumento">
+                </div>
+                
+                <div class="card-content">
+                    <h3 id="inst-name">Nome do Instrumento</h3>
+                    <div class="price-row">
+                        <span class="price">R$ <span id="inst-price">XX</span>/dia</span>
+                        <span class="distance">📍 1.2 km de você</span>
+                    </div>
+                    
+                    <div class="security-highlights">
+                        <div class="highlight-item">
+                            <span>💰</span> Caução: R$ 200
+                        </div>
+                        <div class="highlight-item">
+                            <span>🛡️</span> Seguro básico incluso
+                        </div>
+                        <div class="highlight-item">
+                            <span>⭐</span> Dono verificado 4.8
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="glass-btn cta-btn" onclick="confirmReservation()">
+                    Reservar agora
+                </button>
+            </div>
+        </section>
+
+        <!-- STATE 4: CONFIRMED -->
+        <section id="state-confirmed" class="state-view hidden">
+            <div class="glass-card success-card">
+                <div class="success-icon">✅</div>
+                <h2>Pronto!</h2>
+                <p class="success-text">Seu instrumento está garantido para hoje.</p>
+                <p class="sub-text">Retirada combinada com o proprietário</p>
+                
+                <button class="glass-btn secondary-btn" onclick="resetFlow()">
+                    Voltar ao início
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
